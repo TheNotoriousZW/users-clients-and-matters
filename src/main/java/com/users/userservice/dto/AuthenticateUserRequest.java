@@ -1,0 +1,26 @@
+package com.users.userservice.dto;
+
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.Size;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
+@NoArgsConstructor
+@AllArgsConstructor
+@Getter
+@Setter
+public class AuthenticateUserRequest {
+    @Email
+    private String email;
+    @NotBlank
+    @Size(min = 8, max = 128) // length guard
+    @Pattern(
+      regexp = "^(?=.*[0-9])(?=.*[a-z])(?=.*[A-Z])(?=.*[@#$%^&+=!])(?=\\S+$).{8,}$",
+      message = "Password must be 8+ chars, include upper, lower, digit, and special, and contain no spaces"
+    )
+    private String password;
+}
